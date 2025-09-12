@@ -1,0 +1,52 @@
+[
+    {
+        "question": "What is the primary function of a solar collector in a concentrating solar thermal system?",
+        "options": [
+            "A) To convert solar energy directly into electricity",
+            "B) To concentrate sunlight onto a smaller area to increase heat intensity",
+            "C) To store solar energy for later use",
+            "D) To reflect sunlight away from the absorber plate"
+        ],
+        "correct_answer": "B"
+    },
+    {
+        "question": "What is one of the design goals for solar collectors, as mentioned in the context?",
+        "options": [
+            "A) To maximize the cost of materials",
+            "B) To maximize upward heat loss",
+            "C) To be heavy and difficult to install",
+            "D) To minimize upward heat loss from the absorber plate"
+        ],
+        "correct_answer": "D"
+    },
+    {
+        "question": "What type of solar thermal system is described in the provided text?",
+        "options": [
+            "A) Photovoltaic system",
+            "B) Flat-plate collector system",
+            "C) Concentrating solar thermal system",
+            "D) Passive solar heating system"
+        ],
+        "correct_answer": "C"
+    },
+    {
+        "question": "According to the context, what is one benefit of the described solar collector design?",
+        "options": [
+            "A) It is expensive to manufacture.",
+            "B) It is difficult to work with.",
+            "C) It is lightweight and easy to work with.",
+            "D) It requires specialized tools for installation."
+        ],
+        "correct_answer": "C"
+    },
+    {
+        "question": "What is the course code mentioned in the context?",
+        "options": [
+            "A) 19ME444",
+            "B) 32ME444",
+            "C) 19ME445",
+            "D) 38ME445"
+        ],
+        "correct_answer": "C"
+    }
+]
