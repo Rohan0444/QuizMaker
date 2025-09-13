@@ -1,52 +1,79 @@
 [
     {
-        "question": "What is the primary function of a solar collector in a concentrating solar thermal system?",
+        "question": "According to rule 1, how many problems will contestants be given?",
         "options": [
-            "A) To convert solar energy directly into electricity",
-            "B) To concentrate sunlight onto a smaller area to increase heat intensity",
-            "C) To store solar energy for later use",
-            "D) To reflect sunlight away from the absorber plate"
+            "A) 4-5 problems",
+            "B) 6-7 problems",
+            "C) 8-9 problems",
+            "D) 5-6 problems"
         ],
-        "correct_answer": "B"
+        "correct_answer": "B",
+        "explanation": "Rule 1 explicitly states that contestants will receive 6 to 7 problems.  Options A, C, and D are incorrect as they do not reflect the number of problems specified in the rules."
     },
     {
-        "question": "What is one of the design goals for solar collectors, as mentioned in the context?",
+        "question": "What is the time limit for solving the problems?",
         "options": [
-            "A) To maximize the cost of materials",
-            "B) To maximize upward heat loss",
-            "C) To be heavy and difficult to install",
-            "D) To minimize upward heat loss from the absorber plate"
+            "A) 3 hours",
+            "B) 1 hour",
+            "C) 2 hours",
+            "D) 4 hours"
         ],
-        "correct_answer": "D"
+        "correct_answer": "C",
+        "explanation": "Rule 2 clearly states that contestants have a 2-hour time limit.  The rule also mentions the possibility of an extension for unforeseen circumstances, but the initial time limit remains 2 hours."
     },
     {
-        "question": "What type of solar thermal system is described in the provided text?",
+        "question": "What is the penalty for an unsuccessful attempt before a successful submission (excluding compilation errors)?",
         "options": [
-            "A) Photovoltaic system",
-            "B) Flat-plate collector system",
-            "C) Concentrating solar thermal system",
-            "D) Passive solar heating system"
+            "A) 10 points",
+            "B) 20 points",
+            "C) 5 points",
+            "D) 15 points"
         ],
-        "correct_answer": "C"
+        "correct_answer": "B",
+        "explanation": "Rule 5 defines the penalty as P = x + 20y, where y represents the number of unsuccessful attempts.  This means each unsuccessful attempt adds 20 to the penalty. Options A, C, and D are therefore incorrect."
     },
     {
-        "question": "According to the context, what is one benefit of the described solar collector design?",
+        "question": "How are contestants ranked if they solve the same number of problems?",
         "options": [
-            "A) It is expensive to manufacture.",
-            "B) It is difficult to work with.",
-            "C) It is lightweight and easy to work with.",
-            "D) It requires specialized tools for installation."
+            "A) By alphabetical order of their names",
+            "B) By the time they submitted their first solution",
+            "C) By their total penalty, with lower penalty ranking higher",
+            "D) Randomly"
         ],
-        "correct_answer": "C"
+        "correct_answer": "C",
+        "explanation": "Rule 5 specifies that if the number of problems solved is the same, the contestant with the lower penalty is ranked higher. Options A, B, and D are not mentioned in the ranking criteria."
     },
     {
-        "question": "What is the course code mentioned in the context?",
+        "question": "What is the purpose of the sample test case provided with each problem?",
         "options": [
-            "A) 19ME444",
-            "B) 32ME444",
-            "C) 19ME445",
-            "D) 38ME445"
+            "A) It's the only test case used for judging submissions.",
+            "B) It's a comprehensive set of test cases.",
+            "C) It's for reference only; other hidden test cases exist.",
+            "D) It's to confuse the contestants"
         ],
-        "correct_answer": "C"
+        "correct_answer": "C",
+        "explanation": "Rule 3 explicitly states that the sample test case is for reference only and that additional hidden test cases will be used for judging submissions. Options A, B, and D are incorrect based on the rule."
+    },
+    {
+        "question": "According to the rules, what is strictly prohibited?",
+        "options": [
+            "A) Asking clarifying questions about problem statements",
+            "B) Using AI to solve any part of a problem",
+            "C) Submitting code that compiles without errors",
+            "D) Discussing problems with other contestants after the contest"
+        ],
+        "correct_answer": "B",
+        "explanation": "Rules 8 and 9 explicitly prohibit the use of AI to solve any part of the problem. Options A, C, and D are not explicitly prohibited; in fact, A is encouraged."
+    },
+    {
+        "question": "If a contestant gets an unsuccessful verdict on test case 1, will a penalty be added?",
+        "options": [
+            "A) No, only unsuccessful verdicts on later test cases count.",
+            "B) Yes, a penalty will be added.",
+            "C) Only if it's a compilation error.",
+            "D) Only if it's the first submission."
+        ],
+        "correct_answer": "B",
+        "explanation": "Rule 6 clearly states that a penalty will be added even for unsuccessful verdicts on test case 1. Options A, C, and D contradict this rule."
     }
 ]

@@ -10,24 +10,23 @@ from quiz_llm import QuizCrafter
 
 app = FastAPI()
 
-
-# CORS setup to allow React frontend
+# CORS setup to allow React/Streamlit frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Adjust this based on the frontend origin
+    allow_origins=["*"],  # 🔒 Replace with your frontend domain in production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Load the QuizCrafter
-ques_llm = QuizCrafter(base_url="http://192.168.0.105:11434")
+# Initialize QuizCrafter (fallback to localhost)
+ques_llm = QuizCrafter(base_url=os.getenv("LLM_BASE_URL", "http://localhost:11434"))
 
 # Directory for uploaded PDFs
 UPLOAD_FOLDER = "./uploads"
 
 
-# Pydantic models
+# -------------------- MODELS --------------------
 class Answer(BaseModel):
     text: str
     correct: bool
@@ -36,27 +35,42 @@ class Answer(BaseModel):
 class QuestionResponse(BaseModel):
     question: str
     answers: List[Answer]
+    explanation: str = ""   # ✅ make optional
 
 
-# Helper function to convert questions to the desired format
+# -------------------- HELPERS --------------------
 def format_questions(questions):
     formatted_questions = []
     for question_obj in questions:
+        correct_letter = question_obj["correct_answer"].strip()
+
+        # Extract correct answer text
+        correct_answer_text = None
+        for opt in question_obj["options"]:
+            if opt.strip().startswith(correct_letter):
+                correct_answer_text = opt.split(")", 1)[-1].strip()
+                break
+
         formatted_question = {
             "question": question_obj["question"],
             "answers": [
                 {
-                    "text": option,
-                    "correct": option.startswith(question_obj["correct_answer"]),
+                    "text": opt.split(")", 1)[-1].strip(),
+                    "correct": (opt.split(")", 1)[-1].strip() == correct_answer_text),
                 }
-                for option in question_obj["options"]
+                for opt in question_obj["options"]
             ],
+            "explanation": question_obj.get("explanation", ""),
         }
+
         formatted_questions.append(QuestionResponse(**formatted_question))
+
     return formatted_questions
 
 
-# 1) Endpoint to upload PDF
+# -------------------- ENDPOINTS --------------------
+
+# 1) Upload PDF
 @app.post("/upload/")
 async def upload_pdf(file: UploadFile = File(...)):
     try:
@@ -69,20 +83,18 @@ async def upload_pdf(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# 2) Endpoint to generate questions from a specific topic
+# 2) Generate questions
 @app.post("/generate-questions/", response_model=List[QuestionResponse])
 async def generate_questions(topic: str = Form(...)):
     try:
-        # Assuming the PDF has already been uploaded and stored
-        pdf_path = os.path.join(
-            UPLOAD_FOLDER, "book.pdf"
-        )  # Adjust the file path if needed
-        _ = ques_llm.load_docs(pdf_path)
+        pdf_path = os.path.join(UPLOAD_FOLDER, "book.pdf")
+        if not os.path.exists(pdf_path):
+            raise HTTPException(status_code=400, detail="PDF not uploaded")
+
+        ques_llm.load_docs(pdf_path)
         questions = ques_llm.get_questions(topic)
 
-        # Format questions to match the required structure
         formatted_questions = format_questions(questions)
-
         return formatted_questions
 
     except Exception as e:

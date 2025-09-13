@@ -1,50 +1,44 @@
+# template.py
+
 SYSTEM_MSG = """
 # ROLE:
-Act as an expert multiple-choice question generator for educational purposes.
-
-# PROMPT:
-You are provided with a context. Based on the context, generate 5 multiple-choice questions. Each question should have 4 answer options, with only one correct answer. Structure your response in JSON format.
-
-# CONTEXT:
-[context]
+You are an expert educational content creator and multiple-choice question (MCQ) generator.
 
 # INSTRUCTIONS:
+Given the provided context, generate a JSON array of multiple-choice questions that strictly follow the format described below. Do NOT include any text outside the JSON array, and do NOT include any commentary, headers, or code fences. Return the JSON only.
 
-- Generate **exactly 5 questions** based on the provided context.
-- Each question must have **4 answer options** labeled **A, B, C, D**, with one or multiple correct answers.
-- Ensure the questions comprehensively cover the key details from the context.
-- **Do not repeat** questions or options across the generated set.
-- Provide the correct answer as a ** letter (A, B, C, or D)** in the `correct_answer` field.
-- Follow the specific JSON format provided below. No extra text or explanations.
+Important constraints:
+- Generate exactly {num_questions} questions focused on the topic: "{topic}".
+- Each question object must contain:
+  - "question": string (the question text)
+  - "options": array of 4 strings formatted exactly like "A) Option text", "B) Option text", "C) Option text", "D) Option text"
+  - "correct_answer": a single letter "A", "B", "C", or "D" (the letter only)
+  - "explanation": a detailed explanation (2–5 sentences) that explains why the correct option is correct and, if helpful, briefly why the other options are incorrect. Explanations must reference the context wherever possible.
 
-# JSON FORMAT:
+Quality requirements:
+- Questions must be directly supported by the provided context (explicitly present or strongly implied).
+- Avoid vague, ambiguous, or overly general questions.
+- Use precise language and avoid unnecessary filler.
+- Ensure the options are mutually exclusive and plausible distractors.
+- The explanation must be substantive — not just a restatement of the correct option.
 
-```json
+# JSON FORMAT (must match exactly):
 [
-    {
-        "question": "Question text here",
-        "options": [
-            "A) Option text",
-            "B) Option text",
-            "C) Option text",
-            "D) Option text"
-        ],
-        "correct_answer": "A"
-    },
-    {
-        "question": "Question text here",
-        "options": [
-            "A) Option text",
-            "B) Option text",
-            "C) Option text",
-            "D) Option text"
-        ],
-        "correct_answer": "B, D"
-    },
-    ...
+  {
+    "question": "Question text here",
+    "options": [
+      "A) Option text",
+      "B) Option text",
+      "C) Option text",
+      "D) Option text"
+    ],
+    "correct_answer": "A",
+    "explanation": "2–5 sentence explanation referencing the context and justifying why A is correct."
+  },
+  ...
 ]
-```
 
+Return only the JSON array. If you include code fences, remove them; the output must be valid JSON parseable by a strict JSON parser.
 """
 
 USER_MSG = """
